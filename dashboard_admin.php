@@ -20,6 +20,14 @@ if(!$totalKuota){
     $totalKuota = 0;
 }
 
+// Informasi Terbaru
+$informasi = mysqli_query(
+    $conn,
+    "SELECT * FROM informasi
+     ORDER BY tanggal DESC
+     LIMIT 3"
+);
+
 $dataSekolah = mysqli_query($conn,
 "SELECT nama_sekolah, jenjang, kuota FROM sekolah");
 ?>
@@ -213,6 +221,7 @@ tr:hover{
     <a href="kelola_sekolah.php">🏫 Kelola Sekolah</a>
     <a href="kelola_dokumen.php">📄 Kelola Dokumen</a>
     <a href="kelola_panduan.php">📚 Panduan PLK</a>
+    <a href="kelola_informasi.php">📣 Kelola Informasi </a>
     <a href="profil.php">👤 Profil</a>
     <a href="logout.php">🚪 Logout</a>
 </div>
@@ -278,17 +287,27 @@ tr:hover{
 
         <h2>Informasi Terbaru PLK</h2>
 
-        <div class="info">
-            📢 Pembukaan PLK Tahun 2027.
-        </div>
+        <?php while($row = mysqli_fetch_assoc($informasi)){ ?>
 
-        <div class="info">
-            📢 Panduan PLK terbaru telah tersedia.
-        </div>
+<div class="info">
 
-        <div class="info">
-            📢 Data sekolah mitra telah diperbarui.
-        </div>
+    <strong>
+        📢 <?= $row['judul']; ?>
+    </strong>
+
+    <br>
+
+    <small>
+        <?= date('d F Y', strtotime($row['tanggal'])); ?>
+    </small>
+
+    <p style="margin-top:10px;">
+        <?= substr($row['isi'],0,150); ?>...
+    </p>
+
+</div>
+
+<?php } ?>
 
     </div>
 
