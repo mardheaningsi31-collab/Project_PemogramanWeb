@@ -1,3 +1,16 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['nama'])){
+    header("Location: login.php");
+    exit;
+}
+
+include 'koneksi.php';
+
+$nama = $_SESSION['nama'];
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -184,7 +197,7 @@ body {
     <div class="main-content">
         <!-- Banner Selamat Datang -->
         <div class="welcome-card">
-            <h1>Selamat Datang, Mahasiswa 👋</h1>
+            <h1>Selamat Datang, <?= $nama; ?> 👋</h1>
             <p>Pantau lokasi penempatan sekolah PPL, unduh panduan, dan kelola laporan kegiatan PLK melalui dashboard EduPractice.</p>
         </div>
 
