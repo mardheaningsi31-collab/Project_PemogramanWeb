@@ -1,3 +1,40 @@
+<?php
+session_start();
+include 'koneksi.php';
+
+if(isset($_POST['login'])){
+
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+
+    $query = mysqli_query($conn,
+        "SELECT * FROM user
+        WHERE email = '$email'
+        AND password = '$password'"
+    );
+
+    if(mysqli_num_rows($query) > 0){
+
+        $data = mysqli_fetch_assoc($query);
+
+        $_SESSION['id_user'] = $data['id_user'];
+        $_SESSION['nama'] = $data['nama'];
+        $_SESSION['role'] = $data['role'];
+
+        if($data['role'] == 'admin'){
+            header("Location: dashboard_admin.php");
+            exit;
+        }else{
+            header("Location: dashboard_mahasiswa.php");
+            exit;
+        }
+
+    }else{
+        echo "<script>alert('Email atau Password salah!');</script>";
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -77,14 +114,6 @@ button:hover{
     background:#27476d;
 }
 
-.admin-btn{
-    background:#4b5563;
-}
-
-.admin-btn:hover{
-    background:#374151;
-}
-
 .bawah{
     display:flex;
     justify-content:center;
@@ -114,31 +143,23 @@ Portal Pengalaman Lapangan Kependidikan
 
 <form method="POST">
 
-<label>Username</label>
-<input type="text" name="username" required>
+    <label>Email</label>
+    <input type="email" name="email" required>
 
-<label>Password</label>
-<input type="password" name="password" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
 
-<button formaction="proses_login.php" type="submit">
-Masuk Sebagai Mahasiswa
-</button>
-
-<br><br>
-
-<button class="admin-btn"
-formaction="proses_login_admin.php"
-type="submit">
-Masuk Sebagai Admin
-</button>
+    <button type="submit" name="login">
+        Login
+    </button>
 
 </form>
 
 <div class="bawah">
 
-<a href="register_login.php">
-Daftar Mahasiswa
-</a>
+    <a href="register_login_mahasiswa.php">
+        Daftar Mahasiswa
+    </a>
 
 </div>
 
