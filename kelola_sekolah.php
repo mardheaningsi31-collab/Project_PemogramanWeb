@@ -303,7 +303,7 @@ tr:hover{
         <a href="kelola_dokumen.php">📄 Kelola Dokumen</a>
         <a href="kelola_panduan.php">📚 Panduan PLK</a>
         <a href="kelola_informasi.php">📣 Kelola Informasi </a>
-        <a href="profil.php">👤 Profil</a>
+        <a href="profile_mahasiswa.php">👤 Profil</a>
         <a href="logout.php">🚪 Logout</a>
     </div>
 

@@ -1,176 +1,269 @@
-<?php
 
+<?php
+session_start();
 include 'koneksi.php';
 
-$dataInformasi = mysqli_query($conn,
-"SELECT * FROM informasi
-ORDER BY tanggal DESC");
+// CEK LOGIN
+if (!isset($_SESSION['nama'])) {
+    header("Location: login.php");
+    exit;
+}
 
+$nama = htmlspecialchars($_SESSION['nama'], ENT_QUOTES, 'UTF-8');
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Informasi PLK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informasi Mahasiswa - EduPractice</title>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-body{
-    background:#F2F5F9;
-    display:flex;
-    min-height:100vh;
+body {
+    display: flex;
+    background: #F2F4F7;
+    color: #23406A;
 }
 
-.sidebar{
-    width:260px;
-    background:white;
-    border-right:1px solid #DDE4EE;
-    padding:25px;
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    background: white;
+    padding: 25px;
+    border-right: 1px solid #DCE3ED;
 }
 
-.logo{
-    text-align:center;
-    margin-bottom:35px;
+.sidebar h2 {
+    font-size: 30px;
+    margin-bottom: 5px;
 }
 
-.logo h2{
-    color:#23406A;
+.sidebar p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 35px;
 }
 
-.logo p{
-    color:#7D879B;
-    font-size:13px;
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: #23406A;
+    background: #EEF3FA;
+    padding: 14px 10px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #DCE3ED;
+    transition: .3s;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
-.menu a{
-    display:block;
-    text-decoration:none;
-    background:#EEF3FA;
-    color:#23406A;
-    padding:14px;
-    margin-bottom:10px;
-    border-radius:12px;
-    border:1px solid #DDE4EE;
+.menu a:hover,
+.menu a.active {
+    background: #23406A;
+    color: white;
 }
 
-.menu a:hover{
-    background:#DDE8F5;
+/* KONTEN UTAMA */
+.main {
+    flex: 1;
+    padding: 35px;
 }
 
-.active{
-    background:#23406A !important;
-    color:white !important;
+.header {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    border: 1px solid #DCE3ED;
 }
 
-.content{
-    flex:1;
-    padding:30px;
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
 }
 
-.header{
-    background:white;
-    padding:25px;
-    border-radius:18px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.05);
-    margin-bottom:25px;
+.header p {
+    color: #777;
+    font-size: 15px;
 }
 
-.header h1{
-    color:#23406A;
+/* CONTAINER */
+.container {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid #DCE3ED;
 }
 
-.header p{
-    color:#6D788C;
-    margin-top:5px;
+.container h2 {
+    margin-bottom: 30px;
+    font-size: 23px;
 }
 
-.info-card{
-    background:white;
-    padding:25px;
-    border-radius:18px;
-    margin-bottom:20px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.05);
+/* KARTU INFORMASI */
+.card-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
-.info-card h3{
-    color:#23406A;
-    margin-bottom:10px;
+.card {
+    display: block;
+    text-decoration: none;
+    color: #23406A;
+    background: #EEF3FA;
+    padding: 30px 25px;
+    border-radius: 20px;
+    border: 1px solid #DCE3ED;
+    transition: .3s;
 }
 
-.tanggal{
-    color:#7D879B;
-    font-size:13px;
-    margin-bottom:12px;
+.card:hover {
+    transform: translateY(-5px);
+    background: #E1EAF7;
 }
 
-.isi{
-    color:#4B5563;
-    line-height:1.6;
+.icon {
+    font-size: 42px;
+    margin-bottom: 20px;
 }
 
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+    .card-menu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+    }
+
+    .menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .menu a {
+        margin: 0;
+        white-space: normal;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .card-menu {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
-
 </head>
 
 <body>
 
+<!-- SIDEBAR -->
 <div class="sidebar">
+    <h2>EduPractice</h2>
+    <p>Portal Mahasiswa PLK</p>
 
-<div class="logo">
-<h2>EduPractice</h2>
-<p>Portal PLK Mahasiswa</p>
+    <div class="menu">
+        <a href="dashboard_mahasiswa.php">🏠 Dashboard</a>
+
+        <a href="informasi_mahasiswa.php" class="active">
+            🏫 Penempatan Sekolah
+        </a>
+
+        <a href="panduan_mahasiswa.php">📚 Panduan PLK</a>
+
+        <a href="dokumen_mahasiswa.php">📄 Logbook Kegiatan</a>
+
+        <a href="profile_mahasiswa.php">👤 Profil Saya</a>
+
+        <a href="logout.php">🚪 Logout</a>
+    </div>
 </div>
 
-<div class="menu">
+<!-- KONTEN UTAMA -->
+<div class="main">
 
-<a href="dashboard_mahasiswa.php">
-🏠 Dashboard
-</a>
+    <div class="header">
+        <h1>Informasi Mahasiswa</h1>
+        <p>Selamat datang, <?= $nama; ?></p>
+    </div>
 
-<a href="sekolah.php">
-🏫 Sekolah Mitra
-</a>
+    <div class="container">
 
-<a href="panduan.php">
-📚 Panduan PLK
-</a>
+        <h2>Menu Informasi Mahasiswa</h2>
 
-<a href="dokumen.php">
-📄 Dokumen PLK
-</a>
+        <div class="card-menu">
 
-<a href="informasi.php" class="active">
-📣 Informasi PLK
-</a>
+            <!-- SEKOLAH MITRA -->
+            <a href="sekolah_mahasiswa.php" class="card">
+                <div class="icon">🏫</div>
+                <h3>Sekolah Mitra</h3>
+                <p>
+                    Lihat informasi sekolah mitra tempat
+                    pelaksanaan PLK.
+                </p>
+            </a>
 
-<a href="profil.php">
-👤 Profil Saya
-</a>
+            <!-- INFORMASI PLK -->
+            <a href="panduan_mahasiswa.php" class="card">
+                <div class="icon">📢</div>
+                <h3>Informasi PLK</h3>
+                <p>
+                    Lihat informasi dan panduan
+                    pelaksanaan PLK.
+                </p>
+            </a>
 
-<a href="logout.php">
-🚪 Logout
-</a>
+            <!-- DOKUMEN PLK -->
+            <a href="dokumen_mahasiswa.php" class="card">
+                <div class="icon">📄</div>
+                <h3>Dokumen PLK</h3>
+                <p>
+                    Lihat dokumen yang berkaitan
+                    dengan kegiatan PLK.
+                </p>
+            </a>
+
+        </div>
+
+    </div>
 
 </div>
 
-</div>
-
-<div class="content">
-
-<div class="header">
-
-<h1>Informasi PLK</h1>
-
-<p>
-Berisi pengumuman dan informasi
+</body>
+</html>

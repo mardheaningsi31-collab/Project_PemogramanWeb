@@ -1,12 +1,13 @@
+
 <?php
 session_start();
+include 'koneksi.php';
 
-if(!isset($_SESSION['nama'])){
+// Cek session login mahasiswa
+if (!isset($_SESSION['nama'])) {
     header("Location: login.php");
     exit;
 }
-
-include 'koneksi.php';
 
 $nama = $_SESSION['nama'];
 ?>
@@ -16,218 +17,334 @@ $nama = $_SESSION['nama'];
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Mahasiswa - EduPractice</title>
+<title>Dashboard Mahasiswa EduPractice</title>
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
 }
 
-body {
-    background: #f4f7fc;
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
+body{
+    background:#F2F4F7;
+    display:flex;
+    min-height:100vh;
 }
 
-/* SIDEBAR KIRI */
-.sidebar {
-    width: 260px;
-    background: #ffffff;
-    border-right: 1px solid #e5e7eb;
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
+/* SIDEBAR */
+
+.sidebar{
+    width:270px;
+    background:white;
+    padding:25px;
+    border-right:1px solid #DCE3ED;
+    flex-shrink:0;
 }
 
-.sidebar-brand {
-    margin-bottom: 30px;
-    padding-left: 10px;
+.logo{
+    text-align:center;
+    margin-bottom:35px;
 }
 
-.sidebar-brand h2 {
-    color: #1E3A5F;
-    font-size: 22px;
+.logo h2{
+    color:#23406A;
+    font-size:30px;
 }
 
-.sidebar-brand p {
-    color: #6b7280;
-    font-size: 11px;
-    margin-top: 2px;
+.logo p{
+    color:#7D869B;
+    font-size:13px;
+    margin-top:5px;
 }
 
-.menu-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.menu a{
+    display:block;
+    text-decoration:none;
+    color:#23406A;
+    background:#EEF3FA;
+    padding:14px 16px;
+    border-radius:12px;
+    margin-bottom:12px;
+    border:1px solid #DCE3ED;
+    transition:.3s;
+    font-weight:500;
 }
 
-.menu-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 15px;
-    text-decoration: none;
-    color: #4b5563;
-    font-size: 14px;
-    font-weight: 500;
-    border-radius: 10px;
-    transition: all 0.2s;
+.menu a:hover{
+    background:#DCE7F5;
 }
 
-.menu-item:hover, .menu-item.active {
-    background: #1E3A5F;
-    color: white;
+.menu .active{
+    background:#23406A;
+    color:white;
 }
 
-.menu-item.logout {
-    margin-top: auto;
-    background: #fff5f5;
-    color: #ef4444;
+/* CONTENT */
+
+.content{
+    flex:1;
+    padding:30px;
+    min-width:0;
 }
 
-.menu-item.logout:hover {
-    background: #ef4444;
-    color: white;
+/* WELCOME */
+
+.welcome{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
 }
 
-/* KONTEN UTAMA DI KANAN */
-.main-content {
-    flex: 1;
-    padding: 30px;
-    overflow-y: auto;
+.welcome h1{
+    color:#23406A;
+    margin-bottom:8px;
 }
 
-/* BANNER SELAMAT DATANG */
-.welcome-card {
-    background: white;
-    padding: 25px 30px;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    margin-bottom: 25px;
+.welcome p{
+    color:#646E80;
+    line-height:1.6;
 }
 
-.welcome-card h1 {
-    color: #1E3A5F;
-    font-size: 24px;
-    margin-bottom: 5px;
+/* QUICK MENU */
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
 }
 
-.welcome-card p {
-    color: #6b7280;
-    font-size: 14px;
+.box h2{
+    color:#23406A;
+    margin-bottom:20px;
 }
 
-/* GRID KARTU INFORMASI */
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 25px;
+.quick-menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
 }
 
-.stat-card {
-    background: white;
-    padding: 20px 25px;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+.quick-card{
+    background:#EEF3FA;
+    border:1px solid #DCE3ED;
+    padding:25px 20px;
+    border-radius:16px;
+    text-decoration:none;
+    color:#23406A;
+    transition:.3s;
+    display:block;
 }
 
-.stat-card p {
-    color: #6b7280;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 8px;
+.quick-card:hover{
+    background:#DCE7F5;
+    transform:translateY(-4px);
 }
 
-.stat-card h3 {
-    color: #111827;
-    font-size: 24px;
+.quick-card .icon{
+    font-size:35px;
+    margin-bottom:15px;
 }
 
-/* SECTION BAWAH */
-.section-box {
-    background: white;
-    padding: 25px 30px;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    margin-bottom: 20px;
+.quick-card h3{
+    margin-bottom:8px;
+    font-size:18px;
 }
 
-.section-box h3 {
-    color: #1E3A5F;
-    font-size: 18px;
-    margin-bottom: 15px;
+.quick-card p{
+    color:#646E80;
+    font-size:13px;
+    line-height:1.5;
 }
 
-.info-item {
-    background: #f8fafc;
-    padding: 15px 20px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    font-size: 14px;
-    color: #374151;
-    border-left: 4px solid #1E3A5F;
+/* INFORMATION */
+
+.info{
+    background:#EEF3FA;
+    border-left:5px solid #23406A;
+    padding:18px;
+    border-radius:10px;
+    color:#42506A;
+    line-height:1.6;
 }
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        border-right:none;
+        border-bottom:1px solid #DCE3ED;
+    }
+
+    .menu{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:8px;
+    }
+
+    .menu a{
+        margin-bottom:0;
+    }
+
+    .content{
+        padding:20px;
+    }
+}
+
 </style>
 </head>
+
 <body>
 
-    <!-- SIDEBAR MENU KIRI -->
-    <div class="sidebar">
-        <div class="sidebar-brand">
-            <h2>EduPractice</h2>
-            <p>Portal PLK Sumatera Barat</p>
-        </div>
-        
-        <ul class="menu-list">
-            <li><a href="dashboard_mahasiswa.php" class="menu-item active">🏠 Dashboard</a></li>
-            <li><a href="#" class="menu-item">🏫 Penempatan Sekolah</a></li>
-            <li><a href="#" class="menu-item">📚 Panduan PLK</a></li>
-            <li><a href="#" class="menu-item">✍️ Logbook Kegiatan</a></li>
-            <li><a href="#" class="menu-item">👤 Profil Saya</a></li>
-            <li><a href="login_mahasiswa.php" class="menu-item logout">🚪 Logout</a></li>
-        </ul>
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>EduPractice</h2>
+        <p>Portal PLK Sumatera Barat</p>
     </div>
 
-    <!-- KONTEN UTAMA KANAN -->
-    <div class="main-content">
-        <!-- Banner Selamat Datang -->
-        <div class="welcome-card">
-            <h1>Selamat Datang, <?= $nama; ?> 👋</h1>
-            <p>Pantau lokasi penempatan sekolah PPL, unduh panduan, dan kelola laporan kegiatan PLK melalui dashboard EduPractice.</p>
-        </div>
+    <div class="menu">
 
-        <!-- 3 Kotak Ringkasan -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <p>🏫 Status Penempatan</p>
-                <h3 style="font-size: 18px; color: #2563eb;">Belum Ditentukan</h3>
-            </div>
-            <div class="stat-card">
-                <p>📚 Total Panduan</p>
-                <h3>3 Dokumen</h3>
-            </div>
-            <div class="stat-card">
-                <p>✍️ Logbook Terkirim</p>
-                <h3>0 Laporan</h3>
-            </div>
-        </div>
+        <a href="dashboard_mahasiswa.php" class="active">
+            🏠 Dashboard
+        </a>
 
-        <!-- Kotak Informasi / Pengumuman -->
-        <div class="section-box">
-            <h3>Pengumuman & Informasi PLK</h3>
-            <div class="info-item">
-                📢 Pembukaan PLK Tahun 2027 telah diumumkan oleh koordinator program. Silakan cek penempatan secara berkala.
-            </div>
-            <div class="info-item">
-                📌 Panduan penulisan laporan harian dan format logbook terbaru sudah dapat diunduh pada menu Panduan PLK.
-            </div>
-        </div>
+        <a href="informasi_mahasiswa.php">
+            🏫 Penempatan Sekolah
+        </a>
+
+        <a href="panduan_mahasiswa.php">
+            📚 Panduan PLK
+        </a>
+
+        <a href="dokumen_mahasiswa.php">
+            📄 Logbook Kegiatan
+        </a>
+
+        <a href="profile_mahasiswa.php">
+            👤 Profil Saya
+        </a>
+
+        <a href="logout.php">
+            🚪 Logout
+        </a>
+
     </div>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+    <div class="welcome">
+
+        <h1>Selamat Datang, <?= htmlspecialchars($nama); ?> 👋</h1>
+
+        <p>
+            Selamat datang di Dashboard Mahasiswa EduPractice.
+            Melalui halaman ini, kamu dapat melihat informasi
+            penempatan sekolah, mempelajari panduan PLK,
+            mengisi logbook kegiatan, dan mengelola profil.
+        </p>
+
+    </div>
+
+    <!-- MENU CEPAT -->
+
+    <div class="box">
+
+        <h2>Menu Utama Mahasiswa</h2>
+
+        <div class="quick-menu">
+
+            <a href="informasi_mahasiswa.php" class="quick-card">
+
+                <div class="icon">🏫</div>
+
+                <h3>Penempatan Sekolah</h3>
+
+                <p>
+                    Lihat informasi sekolah tempat pelaksanaan PLK.
+                </p>
+
+            </a>
+
+            <a href="panduan_mahasiswa.php" class="quick-card">
+
+                <div class="icon">📚</div>
+
+                <h3>Panduan PLK</h3>
+
+                <p>
+                    Pelajari panduan dan ketentuan selama kegiatan PLK.
+                </p>
+
+            </a>
+
+            <a href="dokumen_mahasiswa.php" class="quick-card">
+
+                <div class="icon">📄</div>
+
+                <h3>Logbook Kegiatan</h3>
+
+                <p>
+                    Catat dan kelola kegiatan selama pelaksanaan PLK.
+                </p>
+
+            </a>
+
+            <a href="profil.php" class="quick-card">
+
+                <div class="icon">👤</div>
+
+                <h3>Profil Saya</h3>
+
+                <p>
+                    Lihat dan kelola informasi profil mahasiswa.
+                </p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- INFORMASI -->
+
+    <div class="box">
+
+        <h2>Informasi Mahasiswa</h2>
+
+        <div class="info">
+
+            <strong>📢 Selamat Mengikuti Program PLK!</strong>
+
+            <p style="margin-top:10px;">
+                Pastikan kamu selalu membaca panduan PLK,
+                memperhatikan informasi penempatan sekolah,
+                dan mengisi logbook kegiatan secara rutin.
+                Semangat menjalankan kegiatan PLK!
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>
