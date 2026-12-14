@@ -18,15 +18,33 @@ if(isset($_POST['update'])){
 
     $id = $_POST['id_dokumen'];
     $nama = $_POST['nama_dokumen'];
-    $file = $_POST['file_dokumen'];
+    $namaFile = $_FILES['file_dokumen']['name'];
+
+    if($namaFile != ''){
+
+    $tmpFile = $_FILES['file_dokumen']['tmp_name'];
+
+    move_uploaded_file(
+        $tmpFile,
+        "dokumen/".$namaFile
+    );
 
     mysqli_query($conn,"
         UPDATE dokumen SET
         nama_dokumen='$nama',
-        file_dokumen='$file'
+        file_dokumen='$namaFile'
         WHERE id_dokumen='$id'
     ");
 
+    }else{
+
+    mysqli_query($conn,"
+        UPDATE dokumen SET
+        nama_dokumen='$nama'
+        WHERE id_dokumen='$id'
+    ");
+    }
+    
     header("Location: kelola_dokumen.php");
     exit;
 }
@@ -35,13 +53,19 @@ if(isset($_POST['update'])){
 if(isset($_POST['simpan'])){
 
     $nama = $_POST['nama_dokumen'];
-    $file = $_POST['file_dokumen'];
+    $namaFile = $_FILES['file_dokumen']['name'];
+    $tmpFile  = $_FILES['file_dokumen']['tmp_name'];
+
+    move_uploaded_file(
+        $tmpFile,
+        "dokumen/".$namaFile
+    );
 
     mysqli_query($conn,"
         INSERT INTO dokumen
         (nama_dokumen,file_dokumen)
         VALUES
-        ('$nama','$file')
+        ('$nama','$namaFile')
     ");
 
     header("Location: kelola_dokumen.php");
@@ -259,7 +283,7 @@ tr:hover{
             <?= isset($_GET['edit']) ? 'Edit Dokumen' : 'Tambah Dokumen'; ?>
         </h2>
 
-        <form method="POST">
+        <form method="POST" enctype="multipart/form-data">
 
             <input
             type="hidden"
@@ -274,11 +298,11 @@ tr:hover{
             required>
 
             <input
-            type="text"
+            type="file"
             name="file_dokumen"
             placeholder="Nama File / Link Dokumen"
-            value="<?= $dataEdit['file_dokumen'] ?? ''; ?>"
-            required>
+            accept=".pdf"
+            <?= isset($_GET['edit']) ? '' : 'required'; ?>>
 
             <?php if(isset($_GET['edit'])){ ?>
 

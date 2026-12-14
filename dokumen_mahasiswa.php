@@ -13,7 +13,7 @@ $dataDokumen = mysqli_query($conn,
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Dokumen PLK</title>
+<title>Logbook Kegiatan</title>
 
 <style>
 
@@ -157,19 +157,19 @@ tr:hover{
 🏠 Dashboard
 </a>
 
-<a href="sekolah.php">
+<a href="sekolah_mahasiswa.php">
 🏫 Sekolah Mitra
 </a>
 
-<a href="panduan.php">
+<a href="panduan_mahasiswa.php">
 📚 Panduan PLK
 </a>
 
 <a href="dokumen.php" class="active">
-📄 Dokumen PLK
+📄 Logbook Kegiatan
 </a>
 
-<a href="profil.php">
+<a href="profile_mahasiswa.php">
 👤 Profil Saya
 </a>
 
@@ -185,7 +185,7 @@ tr:hover{
 
 <div class="header">
 
-<h1>Dokumen PLK</h1>
+<h1>Logbook Kegiatan</h1>
 
 <p>
 Silakan unduh dokumen yang diperlukan untuk kegiatan PLK.
@@ -216,11 +216,11 @@ Silakan unduh dokumen yang diperlukan untuk kegiatan PLK.
 <td>
 
 <a
-href="<?= $row['file_dokumen']; ?>"
+href="dokumen/<?= $row['file_dokumen']; ?>"
 class="btn-download"
-target="_blank">
+download>
 
-Download
+Download PDF
 
 </a>
 

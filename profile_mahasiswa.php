@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 include 'koneksi.php';
@@ -288,9 +287,9 @@ button:hover {
 
         <a href="informasi_mahasiswa.php">🏫 Penempatan Sekolah</a>
 
-        <a href="panduan_mahasiswa.php">📘 Panduan PLK</a>
+        <a href="panduan_mahasiswa.php">📚 Panduan PLK</a>
 
-        <a href="dokumen_mahasiswa.php">📂 Logbook Kegiatan</a>
+        <a href="dokumen_mahasiswa.php">📄 Logbook Kegiatan</a>
 
         <a href="profile_mahasiswa.php" class="active">👤 Profil Saya</a>
 

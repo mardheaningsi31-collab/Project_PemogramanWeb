@@ -307,7 +307,7 @@ body{
 
             </a>
 
-            <a href="profil.php" class="quick-card">
+            <a href="profile_mahasiswa.php" class="quick-card">
 
                 <div class="icon">👤</div>
 
