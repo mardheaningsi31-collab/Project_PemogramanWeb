@@ -1,10 +1,10 @@
 <?php
 
 $conn = mysqli_connect(
-    "localhost",
-    "root",
-    "",
-    "edupractice"
+    "sql107.infinityfree.com",
+    "if0_43660423",
+    "DheaSalsaPW",
+    "if0_43660423_edupractice"
 );
 
 if (!$conn) {
